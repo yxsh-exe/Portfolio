@@ -7,12 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Layout } from "@/components/layout";
 
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Projects from "./pages/Projects";
-import Articles from "./pages/Articles";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import SinglePage from "./pages/SinglePage";
 
 const queryClient = new QueryClient();
 
@@ -24,12 +19,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Layout><Home /></Layout>} />
-            <Route path="/about" element={<Layout><About /></Layout>} />
-            <Route path="/projects" element={<Layout><Projects /></Layout>} />
-            <Route path="/articles" element={<Layout><Articles /></Layout>} />
-            <Route path="/contact" element={<Layout><Contact /></Layout>} />
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<Layout><SinglePage /></Layout>} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>

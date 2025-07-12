@@ -1,4 +1,4 @@
-import { Home, User, Folder, FileText, Mail, ExternalLink, Linkedin, Github, Twitter, X, ArrowRight } from "lucide-react";
+import { Home, User, Folder, FileText, Mail, ExternalLink, Linkedin, Github, Twitter, X, ArrowRight, Layers } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -21,10 +21,10 @@ const SidebarItem = ({ icon: Icon, imageSrc, label, href, isActive, external, on
   };
 
   const LinkComponent = external ? 'a' : Link;
-  const linkProps = external 
-    ? { href, target: "_blank", rel: "noopener noreferrer", onClick: handleClick } 
+  const linkProps = external
+    ? { href, target: "_blank", rel: "noopener noreferrer", onClick: handleClick }
     : { to: href, onClick: handleClick };
-  
+
   return (
     <LinkComponent
       {...linkProps}
@@ -57,6 +57,7 @@ export function Sidebar({ className, activePath, onClose }: SidebarProps) {
     { icon: Folder, label: "Projects", href: "/projects", path: "/projects" },
     { icon: FileText, label: "Articles", href: "/articles", path: "/articles" },
     { icon: Mail, label: "Contact", href: "/contact", path: "/contact" },
+    { icon: Layers, label: "ExpandableTabs", href: "/expandable-tabs-demo", path: "/expandable-tabs-demo" },
   ].filter(item => item.label !== "Articles");
 
   const socialItems = [
@@ -77,18 +78,18 @@ export function Sidebar({ className, activePath, onClose }: SidebarProps) {
             </div>
             <div className="font-medium">Yash Bansod</div>
           </div>
-          
-          <button 
+
+          <button
             onClick={onClose}
             className="p-1 rounded-md hover:bg-muted md:hidden"
           >
             <X size={20} />
           </button>
         </div>
-        
+
         <nav className="space-y-1">
           {navigationItems.map((item) => (
-            <SidebarItem 
+            <SidebarItem
               key={item.label}
               icon={item.icon}
               label={item.label}
@@ -98,12 +99,12 @@ export function Sidebar({ className, activePath, onClose }: SidebarProps) {
             />
           ))}
         </nav>
-        
+
         <div className="mt-8">
           <h3 className="text-sm font-medium text-muted-foreground mb-2">Socials</h3>
           <div className="space-y-1">
             {socialItems.map((item) => (
-              <SidebarItem 
+              <SidebarItem
                 key={item.label}
                 icon={item.icon}
                 label={item.label}
@@ -114,7 +115,7 @@ export function Sidebar({ className, activePath, onClose }: SidebarProps) {
           </div>
         </div>
       </div>
-      
+
       <div className="mt-auto p-4 border-t">
         <Button
           onClick={() => {
