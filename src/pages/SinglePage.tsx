@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
 import { FaJs, FaReact, FaNodeJs, FaDocker, FaGit } from 'react-icons/fa';
 import { SiTypescript, SiTailwindcss, SiMongodb, SiRedux, SiHtml5, SiCss3 } from 'react-icons/si';
 import { BiLogoGithub } from 'react-icons/bi';
@@ -8,7 +7,6 @@ import FlipLink from "@/components/ui/text-effect-flipper";
 import TypingText from "@/components/ui/typing-text";
 import GradientText from "@/components/ui/gradient-text";
 import Particles from "@/components/ui/particles";
-import { Octokit } from 'octokit';
 
 interface Repo {
   name: string;
@@ -19,60 +17,36 @@ interface Repo {
 }
 
 const SinglePage = () => {
-  const octokit = new Octokit({ auth: import.meta.env.VITE_GITHUB_TOKEN });
-
-  const [repos, setRepos] = useState<Repo[]>([]);
-
-  useEffect(() => {
-    const fetchRepos = async () => {
-      try {
-        const { data } = await octokit.request("GET /users/{username}/repos", { username: 'yxsh-exe' });
-
-        // Fetch languages for each repo
-        const reposWithLanguages = await Promise.all(
-          data.map(async (repo: any) => {
-            try {
-              const { data: languages } = await octokit.request("GET /repos/{owner}/{repo}/languages", { owner: 'yxsh-exe', repo: repo.name });
-              const langNodes = Object.keys(languages).filter(name => name.toLowerCase() !== 'plpgsql').slice(0, 5).map(name => ({ name }));
-
-              return {
-                name: repo.name,
-                description: repo.description,
-                url: repo.html_url,
-                languages: { nodes: langNodes },
-                stargazers: { totalCount: repo.stargazers_count },
-              };
-            } catch (error) {
-              console.error(`Error fetching languages for ${repo.name}:`, error);
-              return {
-                name: repo.name,
-                description: repo.description,
-                url: repo.html_url,
-                languages: { nodes: [] },
-                stargazers: { totalCount: repo.stargazers_count },
-              };
-            }
-          })
-        );
-
-        // Filter to only show specific repos
-        const filteredRepos = reposWithLanguages.filter(repo =>
-          ['gameverse', 'dbase', 'agritrust', 'arc8'].includes(repo.name.toLowerCase())
-        ).sort((a, b) => {
-          if (a.name.toLowerCase() === 'dbase') return -1;
-          if (b.name.toLowerCase() === 'dbase') return 1;
-          return 0;
-        });
-
-        setRepos(filteredRepos);
-      } catch (error) {
-        console.error('Error fetching repos:', error);
-        setRepos([]); // Set empty array on error to prevent undefined state
-      }
-    };
-
-    fetchRepos();
-  }, []);
+  const repos: Repo[] = [
+    {
+      name: 'dbase',
+      description: null,
+      url: 'https://d-base.vercel.app',
+      languages: { nodes: [{ name: 'JavaScript' }, { name: 'TypeScript' }, { name: 'HTML' }, { name: 'CSS' }] },
+      stargazers: { totalCount: 0 },
+    },
+    {
+      name: 'Agritrust',
+      description: null,
+      url: 'https://github.com/yxsh-exe/agritrust',
+      languages: { nodes: [{ name: 'JavaScript' }, { name: 'React' }, { name: 'Node.js' }] },
+      stargazers: { totalCount: 0 },
+    },
+    {
+      name: 'Arc8',
+      description: null,
+      url: 'https://github.com/yxsh-exe/arc8',
+      languages: { nodes: [{ name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }] },
+      stargazers: { totalCount: 0 },
+    },
+    {
+      name: 'Gameverse',
+      description: null,
+      url: 'https://github.com/yxsh-exe/gameverse',
+      languages: { nodes: [{ name: 'JavaScript' }, { name: 'React' }, { name: 'Node.js' }] },
+      stargazers: { totalCount: 0 },
+    },
+  ];
 
   const skills = [
     { name: "HTML", icon: <SiHtml5 size={24} /> },
@@ -376,4 +350,5 @@ const SinglePage = () => {
 };
 
 export default SinglePage;
+
 
