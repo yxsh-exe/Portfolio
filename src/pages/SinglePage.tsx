@@ -19,7 +19,7 @@ interface Repo {
 }
 
 const SinglePage = () => {
-  const octokit = new Octokit({ auth: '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' });
+  const octokit = new Octokit({ auth: import.meta.env.VITE_GITHUB_TOKEN });
 
   const [repos, setRepos] = useState<Repo[]>([]);
 
