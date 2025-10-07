@@ -24,6 +24,7 @@ interface ExpandableTabsProps {
     tabs: TabItem[];
     className?: string;
     activeColor?: string;
+    inactiveColor?: string;
     onChange?: (index: number | null) => void;
     defaultActive?: number;
 }
@@ -53,6 +54,7 @@ export function ExpandableTabs({
     tabs,
     className,
     activeColor = "text-primary",
+    inactiveColor = "text-muted-foreground",
     onChange,
     defaultActive,
 }: ExpandableTabsProps) {
@@ -107,7 +109,7 @@ export function ExpandableTabs({
                             "relative flex items-center rounded-xl px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-300",
                             selected === index
                                 ? cn("bg-muted", activeColor)
-                                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                : cn(inactiveColor, "hover:bg-muted hover:text-foreground")
                         )}
                     >
                         <Icon size={18} className="sm:w-5 sm:h-5" />

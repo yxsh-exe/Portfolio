@@ -35,7 +35,7 @@ export function Dock({ className }: DockProps) {
     const getActiveIndex = () => {
         const sections = ["home", "about", "projects", "contact"];
         const scrollPosition = window.scrollY + window.innerHeight / 3;
-        
+
         for (let i = sections.length - 1; i >= 0; i--) {
             const element = document.getElementById(sections[i]);
             if (element && element.offsetTop <= scrollPosition) {
@@ -65,8 +65,9 @@ export function Dock({ className }: DockProps) {
             <div className="max-w-xs sm:max-w-md flex items-center">
                 <ExpandableTabs
                     tabs={navigationTabs}
-                    activeColor="text-primary"
-                    className="shadow-xl border-2 border-border/50 backdrop-blur-xl bg-background/90 hover:bg-background/95 transition-all duration-300 flex-1"
+                    activeColor="text-white"
+                    inactiveColor="text-white"
+                    className="shadow-xl border-2 border-white/50 backdrop-blur-xl bg-background/90 hover:bg-background/95 transition-all duration-300 flex-1"
                     onChange={handleTabClick}
                     defaultActive={activeIndex}
                 />

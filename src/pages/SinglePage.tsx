@@ -1,17 +1,78 @@
-import { useTheme } from "@/components/theme-provider";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import { FaJs, FaReact, FaNodeJs, FaDocker, FaGit } from 'react-icons/fa';
 import { SiTypescript, SiTailwindcss, SiMongodb, SiRedux, SiHtml5, SiCss3 } from 'react-icons/si';
 import { BiLogoGithub } from 'react-icons/bi';
 import { FaLinkedin, FaGithub, FaTwitter, FaFile } from "react-icons/fa";
-import { MinimalCard, MinimalCardTitle, MinimalCardDescription, MinimalCardContent } from "@/components/ui/minimal-card";
-import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
 import FlipLink from "@/components/ui/text-effect-flipper";
+import TypingText from "@/components/ui/typing-text";
+import GradientText from "@/components/ui/gradient-text";
+import Particles from "@/components/ui/particles";
+import { Octokit } from 'octokit';
+
+interface Repo {
+  name: string;
+  description: string | null;
+  url: string;
+  languages: { nodes: { name: string }[] };
+  stargazers: { totalCount: number };
+}
 
 const SinglePage = () => {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const octokit = new Octokit({ auth: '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' });
+
+  const [repos, setRepos] = useState<Repo[]>([]);
+
+  useEffect(() => {
+    const fetchRepos = async () => {
+      try {
+        const { data } = await octokit.request("GET /users/{username}/repos", { username: 'yxsh-exe' });
+
+        // Fetch languages for each repo
+        const reposWithLanguages = await Promise.all(
+          data.map(async (repo: any) => {
+            try {
+              const { data: languages } = await octokit.request("GET /repos/{owner}/{repo}/languages", { owner: 'yxsh-exe', repo: repo.name });
+              const langNodes = Object.keys(languages).filter(name => name.toLowerCase() !== 'plpgsql').slice(0, 5).map(name => ({ name }));
+
+              return {
+                name: repo.name,
+                description: repo.description,
+                url: repo.html_url,
+                languages: { nodes: langNodes },
+                stargazers: { totalCount: repo.stargazers_count },
+              };
+            } catch (error) {
+              console.error(`Error fetching languages for ${repo.name}:`, error);
+              return {
+                name: repo.name,
+                description: repo.description,
+                url: repo.html_url,
+                languages: { nodes: [] },
+                stargazers: { totalCount: repo.stargazers_count },
+              };
+            }
+          })
+        );
+
+        // Filter to only show specific repos
+        const filteredRepos = reposWithLanguages.filter(repo =>
+          ['gameverse', 'dbase', 'agritrust', 'arc8'].includes(repo.name.toLowerCase())
+        ).sort((a, b) => {
+          if (a.name.toLowerCase() === 'dbase') return -1;
+          if (b.name.toLowerCase() === 'dbase') return 1;
+          return 0;
+        });
+
+        setRepos(filteredRepos);
+      } catch (error) {
+        console.error('Error fetching repos:', error);
+        setRepos([]); // Set empty array on error to prevent undefined state
+      }
+    };
+
+    fetchRepos();
+  }, []);
 
   const skills = [
     { name: "HTML", icon: <SiHtml5 size={24} /> },
@@ -19,7 +80,7 @@ const SinglePage = () => {
     { name: "JavaScript", icon: <FaJs size={24} /> },
     { name: "TypeScript", icon: <SiTypescript size={24} /> },
     { name: "React", icon: <FaReact size={24} /> },
-    { name: "Next.js", icon: <span className="text-black dark:text-white text-2xl font-bold">N</span> },
+    { name: "Next.js", icon: <span className="text-white text-2xl font-bold">N</span> },
     { name: "Node.js", icon: <FaNodeJs size={24} /> },
     { name: "TailwindCSS", icon: <SiTailwindcss size={24} /> },
     { name: "MongoDB", icon: <SiMongodb size={24} /> },
@@ -29,26 +90,22 @@ const SinglePage = () => {
     { name: "Redux Toolkit", icon: <SiRedux size={24} /> },
   ];
 
-  const projects = [
-    {
-      title: "E-Commerce Platform",
-      description: "A full-stack e-commerce platform built with React, Node.js, and MongoDB. Features include user authentication, product management, shopping cart, and payment integration.",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop"
-    },
-    {
-      title: "Task Management App",
-      description: "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      technologies: ["React", "Socket.io", "Express", "PostgreSQL"],
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&h=300&fit=crop"
-    },
-    {
-      title: "Portfolio Website",
-      description: "A modern, responsive portfolio website built with React and Tailwind CSS. Features smooth animations and a clean design.",
-      technologies: ["React", "Tailwind CSS", "Framer Motion"],
-      image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=500&h=300&fit=crop"
+  const getLanguageIcon = (lang: string) => {
+    switch (lang.toLowerCase()) {
+      case 'javascript': return <FaJs size={12} />;
+      case 'typescript': return <SiTypescript size={12} />;
+      case 'html': return <SiHtml5 size={12} />;
+      case 'css': return <SiCss3 size={12} />;
+      case 'react': return <FaReact size={12} />;
+      case 'nodejs': case 'node.js': case 'node': return <FaNodeJs size={12} />;
+      case 'tailwindcss': case 'tailwind': return <SiTailwindcss size={12} />;
+      case 'mongodb': return <SiMongodb size={12} />;
+      case 'redux': return <SiRedux size={12} />;
+      case 'docker': return <FaDocker size={12} />;
+      case 'git': return <FaGit size={12} />;
+      default: return null;
     }
-  ];
+  };
 
   const fadeUpVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -64,7 +121,8 @@ const SinglePage = () => {
   return (
     <div className="min-h-screen">
       {/* Home Section */}
-      <section id="home" className="min-h-screen flex flex-col items-center justify-center px-4">
+      <section id="home" className="min-h-screen flex flex-col items-center justify-center px-4 relative">
+        <Particles count={30} />
         <motion.div
           custom={0}
           variants={fadeUpVariants}
@@ -78,20 +136,35 @@ const SinglePage = () => {
               <img src="/yash.jpg" alt="Yash Bansod" className="w-full h-full object-cover" />
             </div>
           </div>
-          <h1 className={`text-4xl sm:text-6xl md:text-7xl font-bold mb-6 tracking-tight ${isDark ? "text-white" : "text-gray-900"}`}>
+          <h1 className={`text-4xl sm:text-6xl md:text-7xl font-bold mb-6 tracking-tight text-white`}>
             <span className="block mb-2">Hello there!</span>
-            <span className={`bg-clip-text text-transparent ${isDark ? "bg-gradient-to-r from-indigo-300 via-white/90 to-rose-300" : "bg-gradient-to-l from-indigo-600 via-purple-600 to-rose-500"}`}>
+            <GradientText
+              colors={['#a855f7', '#ec4899', '#f97316']}
+              animationSpeed={50}
+            >
               I'm Yash
-            </span>
+            </GradientText>
           </h1>
 
-          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-semibold mb-8 ${isDark ? "text-white/80" : "text-gray-700"}`}>
+          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-semibold mb-8 text-white/80`}>
             Full-Stack Developer
           </h2>
 
-          <p className={`text-lg sm:text-xl md:text-2xl ${isDark ? "text-white/60" : "text-gray-600"} leading-relaxed font-medium tracking-wide max-w-2xl mx-auto`}>
-            I love building products and web apps that can impact millions of lives with 1 year of experience in scalable, performance-optimized solutions.
-          </p>
+          <div className={`text-lg sm:text-xl md:text-2xl text-white/60 leading-relaxed font-medium tracking-wide max-w-2xl mx-auto h-20 flex items-center`}>
+            <TypingText
+              text={[
+                "I love building products and web apps that can impact millions of lives with 1 year of experience in scalable, performance-optimized solutions.",
+                "Passionate about React, Node.js, and modern web technologies.",
+                "Let's create something amazing together!"
+              ]}
+              typingSpeed={50}
+              deletingSpeed={60}
+              pauseDuration={500}
+              loop={true}
+              showCursor={true}
+              cursorCharacter="|"
+            />
+          </div>
         </motion.div>
       </section>
 
@@ -105,21 +178,21 @@ const SinglePage = () => {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center h-full"
         >
-          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-12 ${isDark ? "text-white" : "text-gray-900"}`}>
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-white`}>
             About Me
           </h2>
-          <div className="flex flex-col items-center justify-center w-full max-w-2xl mb-12">
-            <p className={`text-lg ${isDark ? "text-white/70" : "text-gray-600"} mb-6 leading-relaxed`}>
+          <div className="flex flex-col items-center justify-center w-full max-w-5xl mb-12">
+            <p className={`text-2xl text-white/90 mb-6 leading-relaxed text-justify`}>
               I'm a passionate Full-Stack Developer with 1 year of experience in building modern web applications.
               I specialize in React, Node.js, and modern web technologies, creating scalable and user-friendly solutions.
             </p>
-            <p className={`text-lg ${isDark ? "text-white/70" : "text-gray-600"} leading-relaxed`}>
+            <p className={`text-2xl text-white/90 leading-relaxed text-justify`}>
               When I'm not coding, you can find me exploring new technologies, contributing to open-source projects,
               or sharing my knowledge with the developer community.
             </p>
           </div>
           <div className="w-full flex flex-col items-center justify-center">
-            <h3 className={`text-2xl font-semibold mb-8 ${isDark ? "text-white" : "text-gray-900"}`}>
+            <h3 className={`text-2xl font-semibold mb-8 text-white`}>
               Skills & Technologies
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
@@ -131,12 +204,12 @@ const SinglePage = () => {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  className={`flex flex-col items-center p-4 rounded-xl border-2 ${isDark ? "border-gray-700 bg-gray-800/50" : "border-gray-200 bg-white"} hover:border-primary/50 transition-all duration-300`}
+                  className={`flex flex-col items-center p-4 rounded-xl border-2 border-gray-700 bg-gray-800/50 hover:border-primary/50 transition-all duration-300`}
                 >
-                  <div className="mb-2 text-primary">
+                  <div className="mb-2 text-white">
                     {skill.icon}
                   </div>
-                  <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-700"}`}>
+                  <span className={`text-sm font-medium text-white/80`}>
                     {skill.name}
                   </span>
                 </motion.div>
@@ -147,7 +220,7 @@ const SinglePage = () => {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="min-h-screen flex flex-col items-center justify-center px-4 py-20">
+      <section id="projects" className="min-h-screen flex flex-col items-center justify-center px-4 ">
         <motion.div
           custom={0}
           variants={fadeUpVariants}
@@ -156,48 +229,99 @@ const SinglePage = () => {
           viewport={{ once: true }}
           className="max-w-6xl mx-auto"
         >
-          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-center ${isDark ? "text-white" : "text-gray-900"}`}>
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-center text-white`}>
             My Projects
           </h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                custom={index}
-                variants={fadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className={`group rounded-2xl overflow-hidden border-2 ${isDark ? "border-gray-700 bg-gray-800/50" : "border-gray-200 bg-white"} hover:border-primary/50 transition-all duration-300 hover:shadow-xl`}
+          <div className="flex flex-col gap-8">
+            {repos.filter(repo => repo.name.toLowerCase() === 'dbase').map((repo, index) => (
+              <a
+                key={repo.name}
+                href="https://d-base.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
               >
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className={`text-xl font-semibold mb-3 ${isDark ? "text-white" : "text-gray-900"}`}>
-                    {project.title}
-                  </h3>
-                  <p className={`text-sm mb-4 leading-relaxed ${isDark ? "text-white/70" : "text-gray-600"}`}>
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className={`px-3 py-1 text-xs font-medium rounded-full ${isDark ? "bg-primary/20 text-primary" : "bg-primary/10 text-primary"}`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                <motion.div
+                  custom={index}
+                  variants={fadeUpVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  className="rounded-2xl overflow-hidden border-2 border-gray-700 bg-gray-800/50 w-full"
+                >
+                  <div className="aspect-video overflow-hidden">
+                    <img
+                      src="/image.png"
+                      alt={repo.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </div>
-              </motion.div>
+                  <div className="p-6">
+                    <h3 className={`text-xl font-semibold mb-3 text-white`}>
+                      {repo.name}
+                    </h3>
+                    <p className={`text-sm text-white/70 mb-4`}>
+                      {repo.name.toLowerCase() === 'dbase' && "A robust database management system."}
+                      {repo.name.toLowerCase() === 'agritrust' && "A platform dedicated to empowering farmers through innovative technology, personally developed to streamline agricultural processes, provide real-time data insights, and enhance productivity for sustainable farming practices."}
+                      {repo.name.toLowerCase() === 'arc8' && "An advanced platform featuring a gaming booking website where users can reserve gaming sessions, track availability, and manage bookings seamlessly."}
+                      {repo.name.toLowerCase() === 'gameverse' && "An immersive gaming hub that displays a wide array of games, the latest news updates, and engaging videos to keep gamers informed and entertained."}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {repo.languages.nodes.map((lang) => (
+                        <span
+                          key={lang.name}
+                          className={`px-3 py-1 text-xs font-medium rounded-full bg-primary/20 text-white flex items-center gap-1`}
+                        >
+                          {getLanguageIcon(lang.name)} {lang.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </a>
             ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {repos.filter(repo => repo.name.toLowerCase() !== 'dbase').map((repo, index) => (
+                <a
+                  key={repo.name}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  <motion.div
+                    custom={index + 1}
+                    variants={fadeUpVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="rounded-2xl overflow-hidden border-2 border-gray-700 bg-gray-800/50"
+                  >
+                    <div className="p-6">
+                      <h3 className={`text-xl font-semibold mb-3 text-white`}>
+                        {repo.name}
+                      </h3>
+                      <p className={`text-sm text-white/70 mb-4`}>
+                        {repo.name.toLowerCase() === 'agritrust' && "A platform dedicated to empowering farmers through innovative technology, personally developed to streamline agricultural processes, provide real-time data insights, and enhance productivity for sustainable farming practices."}
+                        {repo.name.toLowerCase() === 'arc8' && "An advanced platform featuring a gaming booking website where users can reserve gaming sessions, track availability, and manage bookings seamlessly."}
+                        {repo.name.toLowerCase() === 'gameverse' && "An immersive gaming hub that displays a wide array of games, the latest news updates, and engaging videos to keep gamers informed and entertained."}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {repo.languages.nodes.map((lang) => (
+                          <span
+                            key={lang.name}
+                            className={`px-3 py-1 text-xs font-medium rounded-full bg-primary/20 text-white flex items-center gap-1`}
+                          >
+                            {getLanguageIcon(lang.name)} {lang.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </a>
+              ))}
+            </div>
           </div>
         </motion.div>
       </section>
@@ -218,30 +342,30 @@ const SinglePage = () => {
           <div className="flex flex-col gap-8 items-center w-full">
             {/* LinkedIn */}
             <a href="https://www.linkedin.com/in/yash-bansod-b61471268/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 w-full justify-center">
-              <span className="bg-gray-200 dark:bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
-                <FaLinkedin className="w-12 h-12 text-black dark:text-white" />
+              <span className="bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
+                <FaLinkedin className="w-12 h-12 text-white" />
               </span>
               <FlipLink href="https://www.linkedin.com/in/yash-bansod-b61471268/">LINKEDIN</FlipLink>
             </a>
             {/* X (Twitter) */}
             <a href="https://x.com/dev_yash04?t=v5m3QNlyBNnCtq7dsoNaPw&s=09" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 w-full justify-center">
               <FlipLink href="https://x.com/dev_yash04?t=v5m3QNlyBNnCtq7dsoNaPw&s=09">X</FlipLink>
-              <span className="bg-gray-200 dark:bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
-                <FaTwitter className="w-12 h-12 text-black dark:text-white" />
+              <span className="bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
+                <FaTwitter className="w-12 h-12 text-white" />
               </span>
             </a>
             {/* GitHub */}
             <a href="https://github.com/yxsh-exe" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 w-full justify-center">
-              <span className="bg-gray-200 dark:bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
-                <FaGithub className="w-12 h-12 text-black dark:text-white" />
+              <span className="bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
+                <FaGithub className="w-12 h-12 text-white" />
               </span>
               <FlipLink href="https://github.com/yxsh-exe">GITHUB</FlipLink>
             </a>
             {/* Resume */}
             <a href="/Yash Bansod.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 w-full justify-center">
               <FlipLink href="/Yash Bansod.pdf">RESUME</FlipLink>
-              <span className="bg-gray-200 dark:bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
-                <FaFile className="w-12 h-12 text-black dark:text-white" />
+              <span className="bg-neutral-800 rounded-xl p-2 flex items-center justify-center">
+                <FaFile className="w-12 h-12 text-white" />
               </span>
             </a>
           </div>
@@ -251,4 +375,5 @@ const SinglePage = () => {
   );
 };
 
-export default SinglePage; 
+export default SinglePage;
+
