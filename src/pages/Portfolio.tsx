@@ -19,35 +19,56 @@ export default function Portfolio() {
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-6 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="text-sm text-gray-500 mb-4">Design Engineer</p>
-            <h1 className="text-6xl font-bold mb-6">Yash Bansod</h1>
-            <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-              A design engineer and developer passionate about creating beautiful, functional web experiences. Specialized in modern web technologies and pixel-perfect execution.
-            </p>
-            <div className="flex gap-6">
-              <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
-                <FaGithub />
-              </a>
-              <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
-                <FaLinkedin />
-              </a>
-              <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
-                <FaTwitter />
-              </a>
-            </div>
-          </div>
-          <div>
-            <div className="w-full aspect-square bg-gray-200 rounded-2xl overflow-hidden">
-              <img
-                src="/yash.jpg"
-                alt="Yash Bansod"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23ddd' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dy='.3em'%3EProfile Image%3C/text%3E%3C/svg%3E";
-                }}
-              />
+        {/* Grid Pattern Background with Border */}
+        <div className="relative rounded-3xl border-2 border-gray-300 bg-white overflow-hidden">
+          {/* Decorative grid background */}
+          <div
+            className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage: 'radial-gradient(circle, #000 0.5px, transparent 0.5px)',
+              backgroundSize: '20px 20px',
+            }}
+          />
+
+          {/* Decorative corner diamonds */}
+          <div className="absolute -top-2 -left-2 w-4 h-4 bg-black rotate-45" />
+          <div className="absolute -top-2 -right-2 w-4 h-4 bg-black rotate-45" />
+          <div className="absolute -bottom-2 -left-2 w-4 h-4 bg-black rotate-45" />
+          <div className="absolute -bottom-2 -right-2 w-4 h-4 bg-black rotate-45" />
+
+          {/* Content */}
+          <div className="relative z-10 p-12 md:p-20">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <div>
+                <p className="text-sm text-gray-500 mb-4">Design Engineer</p>
+                <h1 className="text-6xl font-bold mb-6">Yash Bansod</h1>
+                <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                  A design engineer and developer passionate about creating beautiful, functional web experiences. Specialized in modern web technologies and pixel-perfect execution.
+                </p>
+                <div className="flex gap-6">
+                  <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
+                    <FaGithub />
+                  </a>
+                  <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
+                    <FaLinkedin />
+                  </a>
+                  <a href="#" className="text-2xl text-gray-700 hover:text-black transition">
+                    <FaTwitter />
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div className="w-full aspect-square bg-gray-200 rounded-2xl overflow-hidden">
+                  <img
+                    src="/yash.jpg"
+                    alt="Yash Bansod"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23ddd' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dy='.3em'%3EProfile Image%3C/text%3E%3C/svg%3E";
+                    }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
