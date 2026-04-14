@@ -78,7 +78,7 @@ export default function Portfolio() {
             {/* Top Label */}
             <div className="flex grow items-end pb-1 pl-4">
               <div className="line-clamp-1 text-xs text-muted-foreground select-none">
-                Certified Slave
+                Keyboard warrior
               </div>
             </div>
 
