@@ -54,7 +54,7 @@ export function ProfileOverview() {
         <OverviewIcon>
           <GenderMale size={16} />
         </OverviewIcon>
-        <OverviewContent>dude/bro</OverviewContent>
+        <OverviewContent>he/him</OverviewContent>
       </OverviewItem>
     </div>
   )

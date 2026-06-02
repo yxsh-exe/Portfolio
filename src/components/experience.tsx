@@ -51,10 +51,10 @@ const EXPERIENCES: ExperienceSection[] = [
         employmentPeriod: {
           start: '03.2026',
         },
-        description: `- Web development & UI implementation
-- Building scalable web applications with React
-- Collaborated with design and development teams`,
-        skills: ['React', 'JavaScript', 'HTML/CSS', 'Tailwind CSS'],
+        description: `- Configured Grafana and Zabbix dashboards to monitor system health and performance metrics in a live production environment.
+- Deepened Linux administration skills including shell scripting, process management, and system diagnostics.
+- Studied TCP/IP, DNS, VPCs; completed AWS Cloud Practitioner fundamentals covering EC2, S3, IAM, CloudWatch, and RDS.`,
+        skills: ['Linux', 'AWS', 'Grafana', 'Zabbix', 'Networking', 'Shell Scripting'],
       },
     ],
   },
@@ -88,16 +88,6 @@ const EDUCATION: EducationItem[] = [
     periodEnd: '2026',
     description: `- Pursuing B.Tech in Computer Engineering
 - Focused on web development, software engineering, and modern tech stacks`,
-  },
-  {
-    id: 'edu-2',
-    school: 'Kumkum English Medium School',
-    degree: 'High School',
-    field: 'Science Stream',
-    periodStart: '2020',
-    periodEnd: '2022',
-    description: `- Completed HSC with Science stream
-- Strong foundation in mathematics and computer science`,
   },
 ]
 

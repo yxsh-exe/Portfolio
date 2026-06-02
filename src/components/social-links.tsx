@@ -3,12 +3,6 @@ import { ArrowUpRight } from "phosphor-react"
 export function SocialLinks() {
   const socials = [
     {
-      id: 'x',
-      name: 'X',
-      image: 'https://assets.chanhdai.com/images/link-icons/x.webp?v=2',
-      href: 'https://x.com/Yash051104',
-    },
-    {
       id: 'github',
       name: 'GitHub',
       image: 'https://assets.chanhdai.com/images/link-icons/github.webp?v=2',
@@ -19,7 +13,13 @@ export function SocialLinks() {
       name: 'LinkedIn',
       image: 'https://assets.chanhdai.com/images/link-icons/linkedin.webp?v=2',
       href: 'https://www.linkedin.com/in/yash-bansod-b61471268/',
-    }
+    },
+    {
+      id: 'x',
+      name: 'X',
+      image: 'https://assets.chanhdai.com/images/link-icons/x.webp?v=2',
+      href: 'https://x.com/Yash051104',
+    },
   ]
 
   return (

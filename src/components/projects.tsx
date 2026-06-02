@@ -9,6 +9,7 @@ interface Project {
   periodStart: string
   periodEnd?: string
   isOngoing?: boolean
+  isDeveloping?: boolean
   description: string[]
   tags?: string[]
   href?: string
@@ -23,12 +24,12 @@ const PROJECTS: Project[] = [
     periodEnd: '2026',
     isOngoing: false,
     description: [
-      'Built a full-featured e-commerce platform for a UK-based seafood retailer serving London & nationwide.',
-      'Implemented product catalogue with category filters, custom cleaning & cutting order options.',
-      'Integrated checkout flow with delivery management and free-delivery threshold logic (free delivery over £60).',
-      'Responsive, mobile-first design optimised for fast load times and ease of use.',
+      'Built a full-featured e-commerce platform for a UK-based seafood retailer',
+      'Implemented product catalogue with category filters, custom cleaning & cutting order options',
+      'Integrated checkout flow with delivery management',
+      'Responsive, mobile-first design optimised for fast load times and ease of use',
     ],
-    tags: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS'],
+    tags: ['React', 'Node.js','Next.js', 'Tailwind CSS'],
     href: 'https://ambarfish.com',
   },
   {
@@ -38,13 +39,42 @@ const PROJECTS: Project[] = [
     periodStart: '2026',
     isOngoing: true,
     description: [
-      'Designed and developed a landing page & portfolio for an AI & workflow automation consultant.',
-      'Showcased n8n workflows, AI chatbots, lead-gen systems and sales automation services.',
-      'Clean, conversion-focused layout with sections for services, case studies, and contact.',
-      'Optimised for SEO and performance with a professional, trust-building visual identity.',
+      'Designed and developed a landing page & portfolio for an AI & workflow automation consultant',
+      'Showcased n8n workflows, AI chatbots, lead-gen systems and sales automation services',
+      'Clean, conversion-focused layout with sections for services, case studies, and contact',
+      'Optimised for SEO and performance with a professional, trust-building visual identity',
     ],
     tags: ['React', 'Tailwind CSS', 'Landing Page', 'Portfolio'],
     href: 'https://dhruvautomates.in',
+  },
+  {
+    id: 'proj-minkfinancial',
+    name: 'Mink Financial',
+    icon: 'https://www.google.com/s2/favicons?domain=minkfinancial.io&sz=256',
+    periodStart: '2025',
+    isOngoing: true,
+    description: [
+      'Engineered the frontend architecture and interactive dashboard for a financial technology platform',
+      'Developed complex data visualization interfaces to monitor financial metrics and transaction histories',
+      'Focused on high performance, secure data handling, and responsive design using modern web technologies',
+    ],
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'Dashboard'],
+    href: 'https://minkfinancial.io',
+  },
+  {
+    id: 'proj-sonder',
+    name: 'Sonder',
+    icon: 'https://sonder-web-five.vercel.app/favicon.ico',
+    periodStart: '2026',
+    isOngoing: true,
+    isDeveloping: true,
+    description: [
+      'Developed a modern, accessible component library for rapid UI development',
+      'Built highly reusable and customizable UI components using React and Tailwind CSS',
+      'Focused on developer experience with comprehensive documentation and TypeScript support',
+    ],
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Component Library'],
+    href: 'https://sonder-web-five.vercel.app/',
   },
 ]
 
@@ -65,9 +95,16 @@ function ProjectItem({ project }: { project: Project }) {
         </div>
 
         {/* Name */}
-        <h3 className="flex-1 font-semibold font-geist leading-snug">
-          {project.name}
-        </h3>
+        <div className="flex-1 flex items-center gap-2">
+          <a href={project.href} target="_blank" rel="noopener noreferrer" className="font-semibold font-geist leading-snug hover:underline cursor-pointer transition-all underline-offset-2">
+            {project.name}
+          </a>
+          {project.isDeveloping && (
+            <span className="px-2 py-0.5 text-[10px] font-semibold text-white bg-blue-500 rounded-full font-geist">
+              Developing
+            </span>
+          )}
+        </div>
 
         {/* Live site link */}
         {project.href && (
