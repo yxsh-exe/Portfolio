@@ -47,7 +47,7 @@ const EXPERIENCES: ExperienceSection[] = [
       {
         id: 'pos-1',
         title: 'Intern',
-        employmentType: 'Full-time',
+        employmentType: 'Internship',
         employmentPeriod: {
           start: '03.2026',
         },
@@ -82,11 +82,11 @@ const EDUCATION: EducationItem[] = [
   {
     id: 'edu-1',
     school: 'SAL Engineering Technical Institute',
-    degree: 'Bachelor of Technology',
+    degree: 'Bachelor of Engineering',
     field: 'Computer Engineering',
     periodStart: '2022',
     periodEnd: '2026',
-    description: `- Pursuing B.Tech in Computer Engineering
+    description: `- Completed Bachelor of Engineering in Computer Engineering
 - Focused on web development, software engineering, and modern tech stacks`,
   },
 ]
@@ -229,7 +229,7 @@ function SectionContainer({ section }: { section: ExperienceSection }) {
               href={section.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline-offset-4 hover:underline"
+              className="relative before:pointer-events-none before:absolute before:bottom-0 before:left-0 before:h-[1px] before:w-full before:bg-current before:content-[''] before:origin-right before:scale-x-0 before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.4,0,0.2,1)] hover:before:origin-left hover:before:scale-x-100"
             >
               {section.name}
             </a>

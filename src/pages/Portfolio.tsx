@@ -133,66 +133,59 @@ export default function Portfolio() {
           <PanelHeader>
             <PanelTitle>Stack</PanelTitle>
           </PanelHeader>
-          <PanelContent className="space-y-6">
-            {[
-              {
-                category: 'Languages & Runtime',
-                items: [
-                  { name: 'TypeScript', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/typescript.svg' },
-                  { name: 'JavaScript', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/js.svg' },
-                  { name: 'Node.js', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/nodejs.svg' },
-                  { name: 'Bun', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/bun.svg' },
-                ],
-              },
-              {
-                category: 'Frameworks & UI',
-                items: [
-                  { name: 'React', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/react.svg' },
-                  { name: 'Next.js', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/nextjs2-dark.svg' },
-                  { name: 'Tailwind CSS', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/tailwindcss.svg' },
-                  { name: 'shadcn/ui', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/shadcn-ui-dark.svg' },
-                  { name: 'Radix UI', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/radixui-dark.svg' },
-                  { name: 'Base UI', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/base-ui-dark.svg' },
-                  { name: 'Redux', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/redux.svg' },
-                  { name: 'React Router', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/react-router-dark.svg' },
-                ],
-              },
-              {
-                category: 'Databases & DevOps',
-                items: [
-                  { name: 'Git', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/git.svg' },
-                  { name: 'Docker', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/docker.svg' },
-                  { name: 'MySQL', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/mysql.svg' },
-                  { name: 'MongoDB', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/mongodb.svg' },
-                  { name: 'Redis', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/redis.svg' },
-                ],
-              },
-              {
-                category: 'AI Tools',
-                items: [
-                  { name: 'Claude', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/claude.svg' },
-                  { name: 'Cursor', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/cursor-dark.svg' },
-                  { name: 'ChatGPT', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/chatgpt-dark.svg' },
-                ],
-              },
-            ].map(({ category, items }) => (
-              <div key={category}>
-                <p className="text-xs font-medium text-muted-foreground/60 uppercase tracking-widest mb-3 font-geist">
-                  {category}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {items.map(({ name, icon }) => (
-                    <div
-                      key={name}
-                      className="flex items-center gap-2 px-3 py-1.5 border border-line bg-card text-sm font-geist text-muted-foreground hover:text-foreground hover:border-muted-foreground/40 transition-colors"
-                    >
-                      <img src={icon} alt={name} className="size-4 object-contain shrink-0" />
-                      <span>{name}</span>
-                    </div>
-                  ))}
+          <PanelContent>
+            <div className="grid grid-rows-2 grid-flow-col gap-4 overflow-x-auto justify-start md:justify-center py-2 no-scrollbar">
+              {[
+                {
+                  category: 'Languages & Runtime',
+                  items: [
+                    { name: 'TypeScript', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/typescript.svg' },
+                    { name: 'JavaScript', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/js.svg' },
+                    { name: 'Node.js', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/nodejs.svg' },
+                    { name: 'Bun', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/bun.svg' },
+                  ],
+                },
+                {
+                  category: 'Frameworks & UI',
+                  items: [
+                    { name: 'React', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/react.svg' },
+                    { name: 'Next.js', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/nextjs2-dark.svg' },
+                    { name: 'Tailwind CSS', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/tailwindcss.svg' },
+                    { name: 'shadcn/ui', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/shadcn-ui-dark.svg' },
+                    { name: 'Radix UI', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/radixui-dark.svg' },
+                    { name: 'Base UI', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/base-ui-dark.svg' },
+                    { name: 'Redux', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/redux.svg' },
+                    { name: 'React Router', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/react-router-dark.svg' },
+                  ],
+                },
+                {
+                  category: 'Databases & DevOps',
+                  items: [
+                    { name: 'Git', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/git.svg' },
+                    { name: 'Docker', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/docker.svg' },
+                    { name: 'MySQL', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/mysql.svg' },
+                    { name: 'MongoDB', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/mongodb.svg' },
+                    { name: 'Redis', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/redis.svg' },
+                  ],
+                },
+                {
+                  category: 'AI Tools',
+                  items: [
+                    { name: 'Claude', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/claude.svg' },
+                    { name: 'Cursor', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/cursor-dark.svg' },
+                    { name: 'ChatGPT', icon: 'https://assets.chanhdai.com/images/tech-stack-icons/chatgpt-dark.svg' },
+                  ],
+                },
+              ].flatMap(c => c.items).map(({ name, icon }) => (
+                <div
+                  key={name}
+                  title={name}
+                  className="flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <img src={icon} alt={name} className="size-8 object-contain shrink-0" />
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </PanelContent>
         </Panel>
 
@@ -205,15 +198,8 @@ export default function Portfolio() {
             <p className="text-sm text-muted-foreground font-geist flex items-center justify-center flex-wrap gap-2">
               <span>
                 Built by{' '}
-                <a href="https://github.com/yxsh-exe" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2 hover:no-underline transition-colors">
+                <a href="https://github.com/yxsh-exe" target="_blank" rel="noopener noreferrer" className="relative text-foreground transition-colors before:pointer-events-none before:absolute before:bottom-0 before:left-0 before:h-[1px] before:w-full before:bg-current before:content-[''] before:origin-right before:scale-x-0 before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.4,0,0.2,1)] hover:before:origin-left hover:before:scale-x-100">
                   Yash Bansod
-                </a>
-              </span>
-              <span className="text-muted-foreground/40">|</span>
-              <span>
-                Inspired by{' '}
-                <a href="https://chanhdai.com" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2 hover:no-underline transition-colors">
-                  chanhdai.com
                 </a>
               </span>
             </p>
@@ -222,19 +208,25 @@ export default function Portfolio() {
           {/* Social row — bordered cells */}
           <div className="flex items-center justify-center border-l border-line w-fit mx-auto">
             {[
-              { label: 'GitHub', href: 'https://github.com/yxsh-exe' },
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yash-bansod-b61471268/' },
-              { label: 'X', href: 'https://x.com/Yash051104' },
-            ].map(({ label, href }) => (
+              { label: 'GitHub', href: 'https://github.com/yxsh-exe', image: 'https://assets.chanhdai.com/images/link-icons/github.webp?v=2' },
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yash-bansod-b61471268/', image: 'https://assets.chanhdai.com/images/link-icons/linkedin.webp?v=2' },
+              { label: 'X', href: 'https://x.com/Yash051104', image: 'https://assets.chanhdai.com/images/link-icons/x.webp?v=2' },
+            ].map(({ label, href, image }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="px-5 py-4 text-sm text-muted-foreground hover:text-foreground transition-colors font-geist border-r border-line"
+                className="group relative flex items-center justify-center px-8 py-4 overflow-hidden border-r border-line h-[53px]"
               >
-                {label}
+                <div className="absolute inset-x-0 bottom-0 h-0 bg-white transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:h-full z-0" />
+                <span className="relative z-10 text-sm text-muted-foreground font-geist transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-y-6 group-hover:opacity-0">
+                  {label}
+                </span>
+                <div className="absolute inset-0 z-10 flex items-center justify-center translate-y-6 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-y-0 group-hover:opacity-100">
+                  <img src={image} alt={label} className="size-6 rounded-md select-none" />
+                </div>
               </a>
             ))}
           </div>
@@ -245,22 +237,24 @@ export default function Portfolio() {
       </div>
 
       {/* Scroll to Top */}
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Scroll to top"
-        className={cn(
-          'fixed bottom-6 right-6 z-50',
-          'flex items-center justify-center size-9',
-          'rounded-xl',
-          'bg-zinc-900 border border-zinc-700',
-          'text-zinc-300',
-          'hover:border-zinc-400 hover:text-white',
-          'transition-all duration-300',
-          showScrollTop ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none translate-y-2'
-        )}
-      >
-        <ArrowUp className="size-4" weight="bold" />
-      </button>
+      <div className="fixed inset-x-0 bottom-6 z-50 mx-auto w-full md:max-w-4xl pointer-events-none flex justify-end px-4 md:px-0">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+          className={cn(
+            'pointer-events-auto mr-4 md:mr-6',
+            'flex items-center justify-center size-9',
+            'rounded-xl',
+            'bg-zinc-900 border border-zinc-700',
+            'text-zinc-300',
+            'hover:border-zinc-400 hover:text-white',
+            'transition-all duration-300',
+            showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          )}
+        >
+          <ArrowUp className="size-4" weight="bold" />
+        </button>
+      </div>
     </div>
   )
 }

@@ -88,7 +88,7 @@ function OverviewLink({ href, children }: { href: string; children: React.ReactN
       href={href}
       target={href.startsWith('http') ? "_blank" : undefined}
       rel={href.startsWith('http') ? "noopener noreferrer" : undefined}
-      className="text-muted-foreground hover:text-foreground transition-colors duration-300 ease-in-out underline-offset-2 hover:underline"
+      className="relative text-muted-foreground hover:text-foreground transition-colors before:pointer-events-none before:absolute before:bottom-0 before:left-0 before:h-[1px] before:w-full before:bg-current before:content-[''] before:origin-right before:scale-x-0 before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.4,0,0.2,1)] hover:before:origin-left hover:before:scale-x-100"
     >
       {children}
     </a>

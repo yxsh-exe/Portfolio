@@ -30,9 +30,10 @@ export function SocialLinks() {
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex cursor-pointer items-center gap-4 p-4 sm:pr-2 border border-line sm:border-0 sm:border-r sm:border-line hover:bg-accent-muted rounded-xl sm:rounded-none"
+          className="group relative flex cursor-pointer items-center gap-4 p-4 sm:pr-2 border border-line sm:border-0 sm:border-r sm:border-line overflow-hidden sm:rounded-none rounded-xl"
         >
-          <div className="relative size-8 shrink-0">
+          <div className="absolute inset-x-0 bottom-0 h-0 bg-white transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:h-full z-0" />
+          <div className="relative z-10 size-8 shrink-0">
             <img
               src={social.image}
               alt={social.name}
@@ -40,10 +41,10 @@ export function SocialLinks() {
             />
             <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/15" />
           </div>
-          <span className="flex-1 font-medium text-sm">
+          <span className="relative z-10 flex-1 font-medium text-sm transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:text-black">
             {social.name}
           </span>
-          <ArrowUpRight size={16} className="text-muted-foreground flex-shrink-0" weight="bold" />
+          <ArrowUpRight size={16} className="relative z-10 text-muted-foreground flex-shrink-0 transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:text-black" weight="bold" />
         </a>
       ))}
     </div>
